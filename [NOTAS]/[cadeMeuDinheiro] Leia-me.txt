@@ -1,0 +1,266 @@
+estamos iniciando um novo projeto chamado "CADÊ MEU DINHEIRO!?"
+
+pra começar baixo o google chrome.
+logo após baixo o node-js. (baixei a versão node-v22.16.0-x64)
+logo em seguida instalo expo abrindo o CMD e digitando o comando: (npm install -g expo-cli) e aperto enter.
+depois instalo o VS code pelo site oficial.
+
+temos que desabilitar algumas coisas no windows power shell, para isso abrimos o mesmo como administrador e mandamos os comandos:
+Set-ExecutionPolicy RemoteSigned (depois aprove)
+
+
+depois, abro o vs code e aperto open folder, entro na pasta do projeto e abro o prompt com CTRL + J e digito o comando:
+npx create-expo-app . (depois aprove) (o ponto é importante)
+
+agora usamos o comando "npx expo start" para que nosso código rode e inicie.
+
+(PAUSA PARA IR PRA CASA)
+
+dentro da pasta app criei um arquivo chamado index.tsx, vamos usar a linguagem typescript, por isso o final é ".tsx".
+
+adicionei o código do arquivo index.tsx
+
+criei o arquivo principal.tsx
+
+adicionei o código do arquivo index.tsx
+
+(PAUSA PARA DORMIR)
+
+no trabalho estou codando e perguntando as coisas para o chatGPT e acabo percebendo que a cor dos botões podem ser alteradas apenas diretamente na view, não dá para alterar no stylesheet. caso eu queira alterar no stylesheet, tenho que alterar "button" para "TouchableOpacity".
+
+depois de desenvolver a estrutura de páginas eu vou tentar criar o motor do programa, a parte que realmente importa.
+
+
+
+
+
+
+
+########################################
+a seguir os entendimentos do programa:
+página "tela inicial"
+nessa página nós temos todos os botões que podemos usar no nosso app, posteriormente vamos adicionar outras funções nessa tela mas não no momento.
+
+página "ver carteira"
+essa página vai mostrar o status atual da nossa carteira, sempre no mês atual.
+nessa página nós temos que adicionar alguns mostradores:
+valores "positivos":
+valores adiquiridos no mês;
+valores que ainda permanecem no meu bolso;
+valor que vai sobrar depois que eu pagar todas as contas;
+
+valores "negativos":
+valor total de dívidas (soma das dívidas do mês);
+valor que já paguei (total de dinheiro gasto para pagar as contas);
+valor que falta pagar (soma do valor que falta pagar para quitar as contas do mês).
+
+na página "ver carteira" tem que aparecer esses 6 mostradores principais.
+
+também vai ter um botão "ver detalhes".
+e um botão para "voltar".
+
+
+página "adicionar compra"
+nessa página vão ter os dizeres:
+adicionar compra
+
+e vão ter os imputs:
+"selecione a tabela" [botão nova tabela]
+"item:"
+"valor:"
+"data:"
+"detalhe"
+[botão adicionar] [botão voltar]
+
+
+página "editar compra"
+nessa página vão ter os dizeres:
+editar uma compra
+"selecione a tabela" 
+"selecione o item"
+"edite o valor:"
+"edite a data:"
+"edite o detalhe"
+[botão excluir item]
+[botão editar] [botão voltar]
+
+
+página "contas fixas mensais"
+nessa página terão os dizeres: 
+CONTAS FIXAS MENSAIS:
+selecione o mês:
+[<-] [março] [->] (isso é um selecionador do mês)
+"dívida total do mês:"
+"valor que já foi pago:"
+"contas restantes a serem pagas:" 
+"valor total restante a ser pago:"
+
+*aqui vai ter uma tabela que mostra as contas do mês da seguinte forma:*
+conta | dia | detalhe | [pago]
+
+"conta" mostra qual a conta, "dia é o dia que deve ser pago", "detalhe" é algum detalhe relacionado a conta, "[pago]" é uma variável que mostra se o item foi pago ou não, ele é um true/false, serve pra identificar o que já foi pago e o que ainda não foi. ele deve ser alterado na tabela mesmo... se tiver YES é por que já foi pago, se tiver NO é por que ainda não foi pago, esse pode ser um botão que altera a variável quando clicado.
+
+logo a baixo dessa tabela tem o [voltar].
+
+página "gestão de gastos"
+essa página vai servir para exibir detalhadamente os gastos dos meses.
+nessa página terão os dizeres: 
+gestão de gastos:
+selecione o mês:
+[<-] [março] [->] (isso é um selecionador do mês)
+
+*vai ter uma tabela aqui:*
+essa tabela é a tabela principal do programa e vai mostrar as sub tabelas como linhas.
+
+
+página "favores e serviços"
+nessa página adicionaremos uma tabela que será assim:
+data | solicitante | feito | valor recebido | valor investido | lucro | 
+
+e nessa tabela serão adicionados os favores e serviços que eu vou fazer.
+em baixo pode ter os botões:
+[adicionar] [editar] 
+
+(vou ser sincero, não pensei muito antes de criar essa página por que esotu cansado...)
+
+
+
+
+
+
+
+
+
+############################################
+a seguir os entendimentos da minha planilha:
+
+tenho uma tabela onde adiciono todos os meus ganhos e gastos e ela me mostra de uma forma inteligente para onde o meu dinheiro está indo e como estou gastando ele... ela me mostra quanto eu ainda tenho no bolso, quanto eu já gastei e quanto vai sobrar no fim do mês depois que eu pagar todas as minhas contas, ela também me mostra o quanto eu faturei, já que eu adiciono os valores que eu recebo, além de adicionar os valores que eu gasto.
+
+esse excel é baseado em uma tabela que reúne sub-tabelas.
+basicamente assim:
+
+uma tabela principal de gastos e uma tabela principal de ganhos.
+
+tabela principal de gastos reúne as sub-tabelas. uma das sub-tabelas é tipo uma subtabela principal que mostra as contas mensais (fixas), as outras sub tabelas servem para "classificar" as compras e mostrar para onde eu estou mandando meu dinheiro ao longo do mês.
+
+ex:
+|tabela principal     |
+|gastos mensais fixos (subtabela especial que falei acima)| VALOR x | 
+|gastos alimentação   | VALOR X | 
+|gastos transporte    | VALOR X | 
+|gastos bens materiais| VALOR X | 
+gastos com besteira   | VALOR X | 
+ (outras sub-tabelas são geradas quando necessitar, para classificar os gastos)
+
+enfim, essa tabela vai somar todos os VALOR X das tabelas (esse valor é em dinheiro) e esse valor somado é o valor total de dívidas do mês...
+
+ 
+sobre a sub-tabela de contas mensais fixas:
+tabela de contas mensais fixas:
+nessa tabela são adicionadas contas fixas para pagar todo mês (ex: faculdade, agua, luz, internet). tem o valor e a variável que informa se já foi pago ou não. no caso essa opção é um true/false.
+caso a conta presente nessa tabela esteja "paga" significa que o valor pode ser somado aos demais valores marcados como pagos e esse valor aparecerá no VALOR X da tabela principal.
+
+
+sobre as outras sub-tabelas:
+uma sub-tabela tem a função de somar os valores que estão nela mesma e jogar no VALOR X dela mesma na tabela principal.
+EX: 
+gastos alimentação | 587,00
+gastos transporte | 200,00
+
+nesses casos as tabelas somaram o valor delas mesmas e o resultado ficou no VALOR X de cada uma da tabela principal.
+
+
+Sobre a tabela principal de ganhos:
+tabela principal de ganhos:
+ela é responsável por armazenar todo o saldo positivo que temos ou que recebemos, nessa tabela existe uma sub-tabela que se chama "Favores - serviços"
+na tabela principal os valores serão introduzidos por linha, manualmente, (menos o da sub-tabela "favores - serviços" essa linha é automática e recebe os valores somados na própria.) teremos uma linha com o saldo remanescente do mês passado, uma linha com o salário (caso seja quinzena, o usuário pode adicionar 2 linhas) e poderão ser adicionadas outras linhas para identificar outros ganhos do usuário.
+
+segue ex da tabela:
+descrição           | valor | detalhe          | RECEBIDO
+saldo do mês passado|134,00 | sobrou           | sim
+favores - serviços  |  valor| valores dinâmicos| sim
+primeira quinzena   | 900,00| dia 1            | sim
+segunda quinzena    | 500,00| dia 15           | não 
+outros valores
+
+no caso essa tabela também vai ter uma variável.
+
+ 
+Sobre a sub-tabela "favores - serviços":
+essa tabela adicionamos manualmente os serviços que fazemos, valores que recebemos e o quanto nós gastamos pra concluir o favor/serviço que fizemos, ex:
+
+DATA | SOLICITANTE | FEITO | RECEBIDO | GASTO | LUCRO
+
+
+TOTAL: 
+
+
+cada coluna vai ter uma informação.
+"recebido" é o valor que cobramos para o "solicitante" para realizar o serviço/favor.
+"gasto" é o valor gasto para realizar o favor.
+"lucro" é quanto foi recebido menos o valor gasto, literalmente o lucro.
+"solicitante" é quem pediu.
+"feito" é o que foi feito.
+
+
+
+
+
+
+
+
+
+
+#################################
+#################################
+
+depois de entender como mais ou menos vou querer o programa, eu tento entender o que vou usar para construir ele.
+
+🔧 TECNOLOGIAS USADAS
+React Native com Expo (estrutura em app/, usando expo-router)
+TypeScript
+Armazenamento local: AsyncStorage (por enquanto)
+Estilo: StyleSheet
+
+
+
+
+###################################################
+PLANEJAMENTO DO PROJETO:
+
+
+
+ESTRUTURA DE PASTAS INICIAL:
+
+app/
+├─ _layout.tsx              ← layout geral do app
+├─ index.tsx                ← tela inicial
+├─ carteira.tsx             ← ver carteira
+├─ adicionar-compra.tsx     ← adicionar compra
+├─ editar-compra.tsx        ← editar compra
+├─ contas-fixas.tsx         ← contas fixas mensais
+├─ gestao-gastos.tsx        ← gestão de gastos
+├─ favores-servicos.tsx     ← favores e serviços
+components/
+├─ Botao.tsx                ← botão reutilizável
+├─ Mostrador.tsx            ← mostrador de valores (ver carteira)
+├─ TabelaGastos.tsx         ← tabela padrão de gastos
+├─ SeletorMes.tsx           ← botão [<- março ->]
+lib/
+├─ armazenamento.ts         ← funções para salvar/carregar dados
+types/
+├─ index.ts                 ← tipos (interfaces) do app
+
+
+
+
+FLUXO ENTRE TELAS:
+
+Tela Inicial
+├── Ver Carteira
+│   ├── Ver Detalhes (futuro)
+├── Adicionar Compra
+├── Editar Compra
+├── Contas Fixas Mensais
+├── Gestão de Gastos
+└── Favores e Serviços
